@@ -233,6 +233,9 @@ def load_fact_store_finance(dw_conn, batch_id, alias_to_oltp, oltp_to_store, sto
     fact_rows = []
     cleaned_fmt = 0
     rejected = 0
+    fee_applied = set()
+
+    df_fin = df_fin.sort_values(by="Periode", key=lambda s: s.astype(str).str.strip().str[:7])
 
     for _, r in df_fin.iterrows():
         raw_store = str(r["Kode / Nama Gerai"]).strip()
@@ -281,7 +284,11 @@ def load_fact_store_finance(dw_conn, batch_id, alias_to_oltp, oltp_to_store, sto
         c_info = store_contract_map.get(skey)
         if c_info:
             ckey, cdt, cfee = c_info
-            fee_one_time = cfee if (cdt and cdt.strftime("%Y-%m") == period) else 0.0
+            if skey not in fee_applied:
+                fee_one_time = cfee
+                fee_applied.add(skey)
+            else:
+                fee_one_time = 0.0
         else:
             ckey = 0
             fee_one_time = 0.0
