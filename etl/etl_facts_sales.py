@@ -90,9 +90,9 @@ def main():
             cur.execute("TRUNCATE TABLE dw.fact_sales RESTART IDENTITY")
         dw_conn.commit()
 
-        print("[3/4] Memuat fact_sales per bulan (Jan 2025 - Des 2026)...")
+        print("[3/4] Memuat fact_sales per bulan (Jan 2025 - Nov 2026)...")
         curr = date(2025, 1, 1)
-        end_limit = date(2027, 1, 1)
+        end_limit = date(2026, 12, 1)
 
         while curr < end_limit:
             nxt = curr + relativedelta(months=1)
