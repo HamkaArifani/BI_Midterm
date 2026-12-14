@@ -110,7 +110,6 @@ else:
         st.stop()
     start_dt, end_dt = date_range
 
-start_dt, end_dt = date_range
 if not selected_types or not selected_cities:
     st.warning("Pilih minimal 1 Tipe Gerai dan 1 Kota pada sidebar.")
     st.stop()
